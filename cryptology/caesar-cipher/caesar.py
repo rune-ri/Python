@@ -2,7 +2,7 @@
 from caesar_encrypt import encryptCaesar
 from caesar_decrypt_known_key import decryptCaesar
 from caesar_decrypt_unknown_key import decryptCaesarUnknownKey
-from caesar_decrypt_cryptanalytically import decryptCaesarCryptanalysis
+from caesar_decrypt_cryptanalytically import decryptCaesarCryptanalysis, decryptCaesarCHIsquared
 import sys
 # from caesar_decrypt_unknown_key import
 def encryption_procedure():
@@ -33,12 +33,20 @@ def decryption_cryptanalysis_procedure():
     print(f"Decrypted result: {decrypted_text}")
     print(f"The Key of encryption: {key}")
 
+def chi_squared_procedure():
+    message = input("Enter a sentence to decrypt: ")
+    key, decrypted_text = decryptCaesarCHIsquared(message)
+
+    print(f"Decrypted result: {decrypted_text}")
+    print(f"The Key of encryption: {key}")
+
 def main():
     procedures_by_input = {
         "encrypt": encryption_procedure,
         "decrypt": decryption_procedure,
         "bruteforce": decryption_bruteforce_procedure,
-        "cryptanalysis": decryption_cryptanalysis_procedure
+        "cryptanalysis": decryption_cryptanalysis_procedure,
+        "chi": chi_squared_procedure
     }
     procedures_by_input[sys.argv[1]]()
 
