@@ -29,7 +29,7 @@ def decryptCaesarUnknownKey(string):
                 real_word_counter += 1
         if real_word_counter >= 0.5 * length:
             return alphabet_version, candidate
-    return None
+    return None, None
 
 
 
