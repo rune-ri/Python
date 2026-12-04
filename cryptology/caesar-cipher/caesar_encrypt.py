@@ -13,6 +13,9 @@ def encryptCaesar(string, key):
     # then add that number to all values in the list, use for loop.
     # then for that loop use map again and then retranslate back to alphabet.
     # then from that list, turn that list back to string to return and print.
+
+    MOD_VALUE = 26
+
     encrypted = []
     capitals = []
     index = 0
@@ -25,7 +28,7 @@ def encryptCaesar(string, key):
     index = 0
     for char in encrypted:
         if char != " ":
-            encrypted[index] = (alphabet_map[char] + key_number) % 26
+            encrypted[index] = (alphabet_map[char] + key_number) % MOD_VALUE
         index = index + 1
     # i have not yet done the is capital check.
     # the method is isupper()

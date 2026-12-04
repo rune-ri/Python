@@ -2,6 +2,9 @@ from map import alphabet_map
 
 def decryptCaesar(string, key):
     # basically the same as encyption but isntead of adding, we subtract
+
+    MOD_VALUE = 26
+
     encrypted = []
     capitals = []
     index = 0
@@ -14,7 +17,7 @@ def decryptCaesar(string, key):
     index = 0
     for char in encrypted:
         if char != " ":
-            encrypted[index] = (alphabet_map[char] - key_number) % 26
+            encrypted[index] = (alphabet_map[char] - key_number) % MOD_VALUE
         index = index + 1
     result = ""
     index = 0
