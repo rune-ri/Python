@@ -1,0 +1,21 @@
+[project]
+name = "json-writing-exercise"
+version = "0.1.0"
+description = "JSON writing exercise with Hypothesis property-based tests."
+requires-python = ">=3.8"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "hypothesis>=6",
+    "pytest>=8",
+]
+
+[tool.pytest.ini_options]
+norecursedirs = [".venv", ".hypothesis", "__pycache__"]
+python_files = ["test_*.py"]
+markers = [
+    "manual: requires interactive input or manual inspection",
+    "integration: requires external resources or live services",
+]
+addopts = "-m 'not manual and not integration'"

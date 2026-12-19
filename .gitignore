@@ -136,8 +136,10 @@ celerybeat.pid
 
 # Environments
 .env
+.env.*
+!.env.example
 .envrc
-.venv
+.venv/
 env/
 venv/
 ENV/
@@ -211,5 +213,11 @@ __marimo__/
 # macOS Finder
 .DS_Store
 
-# java files.
+# Java compiled artifacts
 *.class
+
+# Personal / generated data safety net
+*.csv
+*.xlsx
+*.xls
+!**/fixtures/*.csv
