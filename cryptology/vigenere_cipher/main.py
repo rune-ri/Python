@@ -1,5 +1,5 @@
 from vigenere_encrypt import encryptVigenere
-from vigenere_decrypt import decryptVigenere
+from vigenere_decrypt_with_key import decryptVigenere
 import sys
 
 
