@@ -1,6 +1,7 @@
-from vigenere_encrypt import encryptVigenere
-from vigenere_decrypt_with_key import decryptVigenere
 import sys
+
+from vigenere_decrypt_with_key import decryptVigenere
+from vigenere_encrypt import encryptVigenere
 
 
 def encryption_procedure(key, string):
@@ -15,6 +16,7 @@ def encryption_procedure(key, string):
     print(f"  Encrypted : {encrypted_text}")
 
     print("\n" + "=" * 50 + "\n")
+
 
 def decryption_procedure(key, string):
     decrypted_text = decryptVigenere(key, string)
@@ -33,7 +35,7 @@ def decryption_procedure(key, string):
 def main():
     procedure_by_input = {
         "encrypt": encryption_procedure,
-        "decrypt": decryption_procedure
+        "decrypt": decryption_procedure,
     }
 
     procedure_by_input[sys.argv[1]](*sys.argv[2:])

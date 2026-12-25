@@ -42,7 +42,7 @@ def toAlphabets(array):
 
 
 def toAlphabets2(array):
-    reverse_map = {v: k for k,v in alphabet_map.items()}
+    reverse_map = {v: k for k, v in alphabet_map.items()}
     array2 = []
     for i in array:
         array2.append(reverse_map[i])
@@ -82,7 +82,7 @@ def removeCapital(string):
     for i in string:
         if i.isupper():
             string[counter] = i.lower()
-        counter +=1
+        counter += 1
     return string
 
 

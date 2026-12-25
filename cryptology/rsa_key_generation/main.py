@@ -1,14 +1,15 @@
-# rsa key genration 
-# we know some things, p, q, e. 
-# e should satisfy some conditinos so that is a method as well. 
-# 1. n = pq. 
+# rsa key genration
+# we know some things, p, q, e.
+# e should satisfy some conditinos so that is a method as well.
+# 1. n = pq.
 # 2. phi(n) = (p-1)(q - 1). but htis is only possible if p and q are coprime. this should satisfy p \neq q and p and q are prime.
-# 3. then we check satisfaction of e between phi and 1. 
+# 3. then we check satisfaction of e between phi and 1.
 #   also if gcd of e and phi are 1. this requires a method to check gcd.
 # 4. then we try to find d such that it is inverse of e mod phi.
 # 5. then we create tuples of private and public key.
 
 import sys
+
 from calculate_gcd import calculate_gcd
 from inverse import find_inverse
 
@@ -64,4 +65,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

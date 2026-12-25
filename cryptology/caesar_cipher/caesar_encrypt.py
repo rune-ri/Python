@@ -1,13 +1,14 @@
 from map import alphabet_map
 
+
 def encryptCaesar(string, key):
 
-    # Create a list 
+    # Create a list
     # first we need to take the string,
-    # then we divide the string into a list throuh for loop. something like 
+    # then we divide the string into a list throuh for loop. something like
     #   for each character in the string, add it to a list. so we create a list first.
-    # then use map to turn each alphabet into a number. 
-    #   in this also add the condition that all alphabets are turned to lowercase while 
+    # then use map to turn each alphabet into a number.
+    #   in this also add the condition that all alphabets are turned to lowercase while
     #   also adding to another list the positions where the letters were capslock.
     # then turn key to number.
     # then add that number to all values in the list, use for loop.

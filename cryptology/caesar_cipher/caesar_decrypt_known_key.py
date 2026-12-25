@@ -1,5 +1,6 @@
 from map import alphabet_map
 
+
 def decryptCaesar(string, key):
     # basically the same as encyption but isntead of adding, we subtract
 

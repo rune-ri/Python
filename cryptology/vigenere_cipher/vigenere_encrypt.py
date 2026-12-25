@@ -17,7 +17,7 @@ def encryptVigenere(key, string):
     """
 
     # its like caesar but it would be simpler to do this:
-    # 1. first note down places wher eits capital and where its space. 
+    # 1. first note down places wher eits capital and where its space.
     # 2. remove the spaces and lower case it.
     # 3. then divide it into 3 sections using for loop with mod function.
     # 4. then for each of the lists. use the values in key.
@@ -58,7 +58,7 @@ def encryptVigenere(key, string):
     # The number of rows is calculated using ceiling division so
     # that the grid can accommodate the entire plaintext.
     cols = len(key)
-    rows = (len(cleaned) + (cols - 1))// cols
+    rows = (len(cleaned) + (cols - 1)) // cols
 
     # --------------------------------------------------
     # Step 5: Initialize the encryption grid
@@ -130,6 +130,7 @@ def encryptVigenere(key, string):
 # Character and numerical conversion functions
 # --------------------------------------------------
 
+
 def toNumbers(array):
     """
     Converts a list of alphabetic characters into their corresponding
@@ -178,7 +179,7 @@ def toAlphabets2(array):
         A list containing the corresponding alphabetic characters.
     """
     # create reverse mapping
-    reverse_map = {v: k for k,v in alphabet_map.items()}
+    reverse_map = {v: k for k, v in alphabet_map.items()}
     array2 = []
     for i in array:
         array2.append(reverse_map[i])
@@ -188,6 +189,7 @@ def toAlphabets2(array):
 # --------------------------------------------------
 # String and list conversion functions
 # --------------------------------------------------
+
 
 def toArray(string):
     """
@@ -225,6 +227,7 @@ def toString(array):
 # Formatting detection and removal functions
 # --------------------------------------------------
 
+
 def findSpaces(array):
     """
     Identifies the positions of spaces in a character list.
@@ -256,7 +259,7 @@ def removeSpaces(string):
     """
     # its called a string but is actually an array.
     # i was thinking maybe calling the the oder of find space, find capital.
-    # then remove them using this method that doesnt care about those indexes 
+    # then remove them using this method that doesnt care about those indexes
     # then adding them back using the list of indexes that i have
     return [x for x in string if x != " "]
 
@@ -277,7 +280,7 @@ def removeCapital(string):
     for i in string:
         if i.isupper():
             string[counter] = i.lower()
-        counter +=1
+        counter += 1
     return string
 
 
@@ -308,6 +311,7 @@ def findCapitals(array):
 # --------------------------------------------------
 # Formatting restoration functions
 # --------------------------------------------------
+
 
 def insertSpace(string, array):
     """

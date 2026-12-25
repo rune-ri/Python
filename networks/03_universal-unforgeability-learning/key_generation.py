@@ -1,35 +1,39 @@
+import math
 import random
-import math 
+
 
 def is_prime(number):
     """Check whether a number is prime"""
     if number < 2:
-        return False 
-    
-    for divisor in range(2, math.isqrt(number)+ 1):
+        return False
+
+    for divisor in range(2, math.isqrt(number) + 1):
         if number % divisor == 0:
             return False
 
     return True
 
+
 def generate_prime():
     """Geenrates random 32 bit primes"""
     while True:
         candidate = random.getrandbits(32)
-        # so the parameter of 32 decides the bit size 
+        # so the parameter of 32 decides the bit size
 
-        candidate |= (1<<31)|1
+        candidate |= (1 << 31) | 1
         # bitwise calculations.
-        # so we take binary rep of 1 and shift it to 31st 
+        # so we take binary rep of 1 and shift it to 31st
         #   place and then combine it as in add it i think
-        #   with bit rep of 1 
+        #   with bit rep of 1
         #   this forces first and last bit to 1
         # this is like candidate = candidate | (.....)
 
         if is_prime(candidate):
             return candidate
 
+
 # --- The above code did the creation of valid prime
+
 
 def generate_key():
     """Generates a small rsa public and private key"""
@@ -40,20 +44,22 @@ def generate_key():
     while q == p:
         q = generate_prime()
 
-    n = p*q
+    n = p * q
     # the parameters of rsa
-    phi = (p-1)*(q-1)
+    phi = (p - 1) * (q - 1)
     # totient
-    
+
     e = 65537
     # public expo
 
     # private expo
     d = pow(e, -1, phi)
 
-    return (p,q,n,phi,e,d)
+    return (p, q, n, phi, e, d)
+
 
 # --- The above code is for generating the public and private keys
+
 
 def main():
     p, q, n, phi, e, d = generate_key()

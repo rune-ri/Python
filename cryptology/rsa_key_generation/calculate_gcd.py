@@ -1,9 +1,9 @@
 # need to rethink this structure.
 # 1. first calculate the gcd funciton.
-# 2. i do prime factorization. 
+# 2. i do prime factorization.
 # 3. first find all prime factors in range from 1 to n where n is the input.
 # 4. then starting with first one, take that first one and divide till the remainder stays 0. and for each calculation append to list.
-# 5. then take that list and for each common one, remove the common one and add to another list. 
+# 5. then take that list and for each common one, remove the common one and add to another list.
 # 6. use that new list to multiply and get gcd.
 from is_prime import is_prime
 
